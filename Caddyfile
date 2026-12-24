@@ -1,5 +1,11 @@
 zhenggaoxiang.cn {
   encode zstd gzip
-  reverse_proxy app:3000
+  redir /kuaidi /kuaidi/ 308
+  handle_path /kuaidi/* {
+    root * /srv/parcel-tracking
+    file_server
+  }
+  handle {
+    reverse_proxy app:3000
+  }
 }
-
